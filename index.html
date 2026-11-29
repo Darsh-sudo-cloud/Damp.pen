@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spring Mass Damper Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+
+    <h1 class="page-title">Spring Mass Damper System</h1>
+
+    <section class="card">
+      <h2>The simulator</h2>
+      <div class="sim">
+        <div class="sim-titlebar">
+          <span class="sim-dot"></span>
+          <span class="sim-dot"></span>
+          <span class="sim-dot"></span>
+          <span class="sim-title">Spring–Mass–Damper Simulator</span>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-stage">
+            <canvas id="massCanvas" width="520" height="220"></canvas>
+            <canvas id="traceCanvas" width="520" height="220"></canvas>
+          </div>
+
+          <div class="sim-panel">
+            <h3>Parameters</h3>
+
+            <label class="slider-row">
+              <span class="slider-head"><em>m</em><span id="mVal"></span></span>
+              <input type="range" id="m" min="0.5" max="5" step="0.1" value="1">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head"><em>k</em><span id="kVal"></span></span>
+              <input type="range" id="k" min="10" max="300" step="5" value="100">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head"><em>b</em><span id="bVal"></span></span>
+              <input type="range" id="b" min="0" max="60" step="0.5" value="2">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head"><em>x₀</em><span id="x0Val"></span></span>
+              <input type="range" id="x0" min="1" max="20" step="1" value="10">
+            </label>
+
+            <h3>Readout</h3>
+            <div class="readout">
+              <p>ζ = <span id="zeta"></span></p>
+              <p>t = <span id="tNow"></span></p>
+              <p>x = <span id="xNow"></span></p>
+              <p>v = <span id="vNow"></span></p>
+              <p>E/E₀ = <span id="eNow"></span></p>
+            </div>
+
+            <div class="sim-buttons">
+              <button id="runBtn">Pause</button>
+              <button id="resetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        Drag the sliders to change the mass, stiffness, damping, and starting position. The graph
+        restarts with each change, so you can watch the system move between the damping regimes.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made by Darsh Vora</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
